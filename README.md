@@ -382,8 +382,6 @@ bc1qfenneg8pt7g42f94uww3l3d7gtw6rl9dd3uslg
 
 **I2P Daemon GUI** - elegant solution for macOS with minimal setup and maximum functionality.
 
-*Created with ❤️ by Vade for privacy and anonymity community*
-
 © 2026 Vade
 
 </div>
