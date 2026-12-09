@@ -48,3 +48,4 @@ logs/
 # User specific
 .vscode/
 .idea/
+.omc/

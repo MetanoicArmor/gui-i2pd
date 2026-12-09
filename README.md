@@ -286,6 +286,7 @@ swift --version
    git clone https://github.com/MetanoicArmor/gui-i2pd.git
    cd gui-i2pd
    ```
+   I2P mirror (via i2pd HTTP proxy): http://git.community.i2p/Metanoic_Armor/gui-i2pd — see [docs/community-i2p-git.md](docs/community-i2p-git.md).
 
 2. **🔨 Build the project:**
    ```bash

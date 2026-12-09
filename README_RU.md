@@ -268,6 +268,7 @@ swift --version
    git clone https://github.com/MetanoicArmor/gui-i2pd.git
    cd gui-i2pd
    ```
+   Зеркало в I2P (через HTTP-прокси i2pd): http://git.community.i2p/Metanoic_Armor/gui-i2pd — см. [docs/community-i2p-git.md](docs/community-i2p-git.md).
 
 2. **🔨 Соберите проект:**
    ```bash
