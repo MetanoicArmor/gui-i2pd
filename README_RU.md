@@ -24,7 +24,7 @@
 ![Swift](https://img.shields.io/badge/Swift-5.7+-orange.svg)
 ![Version](https://img.shields.io/badge/Version-3.0.0-green.svg)
 ![I2P](https://img.shields.io/badge/I2P-3.0.0-purple.svg)
-![License](https://img.shields.io/badge/License-BSD--3--Clause-yellow.svg)
+![License](https://img.shields.io/badge/License-BSD%203--Clause-yellow.svg)
 
 **Современный GUI для управления I2P daemon на macOS с полной интернационализацией**
 
@@ -413,13 +413,13 @@ Info.plist              # Метаданные приложения (верси�
 
 ## 📄 Лицензия и правовая информация
 
-**Исходный код Swift GUI** в этом репозитории распространяется под **BSD-3-Clause License**. Подробности в файле `LICENSE`.
+**Исходный код Swift GUI** в этом репозитории распространяется под **BSD 3-Clause License**. Подробности в файле [`LICENSE`](LICENSE).
 
-**Встроенные бинарники** в готовых `.app` из релизов **создаются не здесь** — они собираются из проектов PurpleI2P:
+**Встроенные бинарники** в готовых `.app` из релизов **создаются не здесь** — они собираются из проектов PurpleI2P (см. [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)):
 
 | Компонент | Источник | Лицензия (у upstream) |
 |-----------|----------|------------------------|
-| **`i2pd`** (демон) | [PurpleI2P/i2pd](https://github.com/PurpleI2P/i2pd) | BSD-3-Clause, см. [LICENSE](https://github.com/PurpleI2P/i2pd/blob/openssl/LICENSE) в том репозитории |
+| **`i2pd`** (демон) | [PurpleI2P/i2pd](https://github.com/PurpleI2P/i2pd) | [BSD 3-Clause License](https://github.com/PurpleI2P/i2pd/blob/openssl/LICENSE) |
 | **Утилиты** (`Contents/Resources/tools/`) | [PurpleI2P/i2pd-tools](https://github.com/PurpleI2P/i2pd-tools) | Условия в файле `LICENSE` (или аналоге) в том репозитории |
 
 ### 🌐 **Использованные технологии:**

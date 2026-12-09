@@ -238,7 +238,7 @@ cat > "${CONTENTS_DIR}/Info.plist" << EOF
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>NSHumanReadableCopyright</key>
-    <string>© 2026 Vade</string>
+    <string>Copyright © 2026 Vade. BSD 3-Clause License.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>LSUIElement</key>

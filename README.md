@@ -25,7 +25,7 @@
 ![Swift](https://img.shields.io/badge/Swift-5.7+-orange.svg)
 ![Version](https://img.shields.io/badge/Version-3.0.0-green.svg)
 ![I2P](https://img.shields.io/badge/I2P-3.0.0-purple.svg)
-![License](https://img.shields.io/badge/License-BSD--3--Clause-yellow.svg)
+![License](https://img.shields.io/badge/License-BSD%203--Clause-yellow.svg)
 
 **Modern GUI for managing I2P daemon on macOS with full internationalization**
 
@@ -329,13 +329,13 @@ swift --version
 
 ## 📄 License and Legal Information
 
-The **Swift GUI source code** in this repository is distributed under the **BSD-3-Clause License**. See the `LICENSE` file.
+The **Swift GUI source code** in this repository is distributed under the **BSD 3-Clause License**. See the [`LICENSE`](LICENSE) file.
 
-**Bundled binaries** in release `.app` bundles are **not** authored here; they are built from upstream projects:
+**Bundled binaries** in release `.app` bundles are **not** authored here; they are built from upstream projects (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)):
 
 | Component | Source | License (upstream) |
 |-----------|--------|-------------------|
-| **`i2pd`** (daemon) | [PurpleI2P/i2pd](https://github.com/PurpleI2P/i2pd) | [BSD-3-Clause](https://github.com/PurpleI2P/i2pd/blob/openssl/LICENSE) (see file in repo) |
+| **`i2pd`** (daemon) | [PurpleI2P/i2pd](https://github.com/PurpleI2P/i2pd) | [BSD 3-Clause License](https://github.com/PurpleI2P/i2pd/blob/openssl/LICENSE) |
 | **Tools** (`Contents/Resources/tools/`) | [PurpleI2P/i2pd-tools](https://github.com/PurpleI2P/i2pd-tools) | Per `LICENSE` in that repository |
 
 ### 🌐 **Technologies Used:**

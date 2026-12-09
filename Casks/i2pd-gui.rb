@@ -15,6 +15,7 @@ cask "i2pd-gui" do
   name "I2P Daemon GUI"
   desc "Native macOS interface for the i2pd I2P network router"
   homepage "https://github.com/MetanoicArmor/gui-i2pd"
+  license "BSD-3-Clause"
 
   livecheck do
     url :url

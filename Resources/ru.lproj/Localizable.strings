@@ -3,6 +3,7 @@
 "Версия %@" = "Версия %@";
 "Встроенный бинарник i2pd %@" = "Встроенный бинарник i2pd %@";
 "I2P Daemon GUI" = "I2P Daemon GUI";
+"Лицензия: BSD 3-Clause License" = "Лицензия: BSD 3-Clause License";
 
 /* Главное окно */
 "Stopped" = "Остановлен";

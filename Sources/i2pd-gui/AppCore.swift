@@ -954,6 +954,9 @@ struct AboutView: View {
                 Text(L("Swift 5.7+ • macOS 14.0+"))
                     .font(.caption2)
                     .foregroundColor(.secondary)
+                Text(L("Лицензия: BSD 3-Clause License"))
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
             }
             
             HStack(spacing: 20) {
