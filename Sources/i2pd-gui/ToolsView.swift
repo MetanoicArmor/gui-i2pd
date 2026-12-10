@@ -125,6 +125,42 @@ class ToolsManager: ObservableObject {
             process.standardError = errorPipe
             process.standardInput = inputPipe
 
+            let streamLive = (timeout == nil)
+            let outputLock = NSLock()
+            var streamedBody = ""
+
+            let appendStream: (String, Bool) -> Void = { chunk, isError in
+                guard !chunk.isEmpty else { return }
+                outputLock.lock()
+                if isError {
+                    streamedBody += streamedBody.isEmpty ? "⚠️ \(chunk)" : "\n⚠️ \(chunk)"
+                } else {
+                    streamedBody += chunk
+                }
+                let snapshot = streamedBody
+                outputLock.unlock()
+                guard streamLive else { return }
+                DispatchQueue.main.async { [weak self] in
+                    guard let self else { return }
+                    self.output = "🚀 Запуск \(name)...\n\(snapshot)"
+                }
+            }
+
+            let outHandle = outputPipe.fileHandleForReading
+            let errHandle = errorPipe.fileHandleForReading
+            if streamLive {
+                outHandle.readabilityHandler = { handle in
+                    let data = handle.availableData
+                    guard !data.isEmpty else { return }
+                    appendStream(String(data: data, encoding: .utf8) ?? "", false)
+                }
+                errHandle.readabilityHandler = { handle in
+                    let data = handle.availableData
+                    guard !data.isEmpty else { return }
+                    appendStream(String(data: data, encoding: .utf8) ?? "", true)
+                }
+            }
+
             let finish: (String) -> Void = { result in
                 DispatchQueue.main.async { [weak self] in
                     guard let self else { return }
@@ -175,24 +211,45 @@ class ToolsManager: ObservableObject {
                 } else {
                     process.waitUntilExit()
                 }
-                
-                // Читаем вывод после завершения процесса
-                let outputData = outputPipe.fileHandleForReading.readDataToEndOfFile()
-                let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
-                
-                let outputString = String(data: outputData, encoding: .utf8) ?? ""
-                let errorString = String(data: errorData, encoding: .utf8) ?? ""
 
-                var result = ""
-                if !outputString.isEmpty {
-                    result += outputString
-                }
-                if !errorString.isEmpty {
-                    result += "\n⚠️ Ошибки:\n\(errorString)"
+                if streamLive {
+                    outHandle.readabilityHandler = nil
+                    errHandle.readabilityHandler = nil
                 }
 
-                if result.isEmpty {
-                    result = "✅ Команда выполнена успешно"
+                let outputData = outHandle.readDataToEndOfFile()
+                let errorData = errHandle.readDataToEndOfFile()
+                if let tail = String(data: outputData, encoding: .utf8), !tail.isEmpty {
+                    appendStream(tail, false)
+                }
+                if let tail = String(data: errorData, encoding: .utf8), !tail.isEmpty {
+                    appendStream(tail, true)
+                }
+
+                outputLock.lock()
+                var result = streamedBody
+                outputLock.unlock()
+
+                if !streamLive {
+                    if result.isEmpty {
+                        result = ""
+                        if let s = String(data: outputData, encoding: .utf8), !s.isEmpty { result += s }
+                        if let s = String(data: errorData, encoding: .utf8), !s.isEmpty {
+                            result += result.isEmpty ? "" : "\n"
+                            result += "⚠️ Ошибки:\n\(s)"
+                        }
+                    }
+                }
+
+                let status = process.terminationStatus
+                if status != 0 {
+                    if result.isEmpty {
+                        result = "❌ Процесс завершился с кодом \(status). Проверьте, что утилиты в .app собраны с встроенными библиотеками (vain без Homebrew Boost)."
+                    } else {
+                        result += "\n❌ Код выхода: \(status)"
+                    }
+                } else if result.isEmpty {
+                    result = "✅ Команда выполнена успешно (вывод пустой)"
                 }
 
                 finish(result)
@@ -632,17 +689,23 @@ struct VainView: View {
     }
     
     private func startMining() {
-        var arguments = [pattern]
+        let trimmed = pattern.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+
+        var arguments = [trimmed]
         if useRegex {
-            arguments.append("--regex")
+            arguments.append("-r")
         }
-        if threads != "0" {
-            arguments.append("-t")
-            arguments.append(threads)
-        }
-        
+
+        let parsedThreads = Int(threads.trimmingCharacters(in: .whitespaces))
+        let threadCount = (parsedThreads ?? 0) > 0
+            ? (parsedThreads ?? ProcessInfo.processInfo.activeProcessorCount)
+            : ProcessInfo.processInfo.activeProcessorCount
+        arguments.append("-t")
+        arguments.append(String(threadCount))
+
         toolsManager.runTool(name: "vain", arguments: arguments, timeout: nil) { output in
-            toolsManager.output = output
+            toolsManager.output = "🚀 Запуск vain...\n\(output)"
         }
     }
 }
