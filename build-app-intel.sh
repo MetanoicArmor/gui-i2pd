@@ -216,6 +216,11 @@ for bin in b33address famtool i2pbase64 keygen keyinfo offlinekeys regaddr regad
     fi
 done
 echo "✅ Утилиты tools (Intel) скопированы"
+if [ -x "scripts/bundle-macos-tool-libs.sh" ]; then
+    bash scripts/bundle-macos-tool-libs.sh "${TOOLS_INTEL}"
+else
+    echo "⚠️  scripts/bundle-macos-tool-libs.sh не найден — утилиты могут требовать Homebrew boost/openssl"
+fi
 
 # Info.plist
 echo "📋 Создание Info.plist..."

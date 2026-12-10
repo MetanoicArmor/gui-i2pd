@@ -22,13 +22,13 @@
 
 ![I2P-GUI App](https://img.shields.io/badge/macOS-14.0+-blue.svg)
 ![Swift](https://img.shields.io/badge/Swift-5.7+-orange.svg)
-![Version](https://img.shields.io/badge/Version-3.0.0-green.svg)
+![Version](https://img.shields.io/badge/Version-3.0.1-green.svg)
 ![I2P](https://img.shields.io/badge/I2P-3.0.0-purple.svg)
 ![License](https://img.shields.io/badge/License-BSD%203--Clause-yellow.svg)
 
 **Современный GUI для управления I2P daemon на macOS с полной интернационализацией**
 
-[![Download](https://img.shields.io/badge/📥%20Скачать-I2P%20Daemon%20GUI.app-brightgreen.svg)](https://github.com/MetanoicArmor/gui-i2pd/releases/download/v3.0.0/I2P-Daemon-GUI-3.0.0.zip)
+[![Download](https://img.shields.io/badge/📥%20Скачать-I2P%20Daemon%20GUI.app-brightgreen.svg)](https://github.com/MetanoicArmor/gui-i2pd/releases/download/v3.0.1/I2P-Daemon-GUI-3.0.1.zip)
 [![Build Status](https://img.shields.io/badge/🔧%20Сборка-Passing-success.svg)](https://github.com/MetanoicArmor/gui-i2pd/actions)
 
 </div>
@@ -81,12 +81,12 @@
 1. **📥 Скачайте готовое приложение:**
    ```bash
    # Прямая ссылка на .app ZIP архив
-   curl -L https://github.com/MetanoicArmor/gui-i2pd/releases/download/v3.0.0/I2P-Daemon-GUI-3.0.0.zip -o I2P-Daemon-GUI-3.0.0.zip
+   curl -L https://github.com/MetanoicArmor/gui-i2pd/releases/download/v3.0.1/I2P-Daemon-GUI-3.0.1.zip -o I2P-Daemon-GUI-3.0.1.zip
    ```
 
 2. **📁 Распакуйте и установите:**
    ```bash
-   unzip I2P-Daemon-GUI-3.0.0.zip
+   unzip I2P-Daemon-GUI-3.0.1.zip
    mv "I2P Daemon GUI.app" /Applications/
    ```
 
@@ -339,7 +339,9 @@ swift --version
 
 ## 🗺️ История версий
 
-### 🏆 **v3.0.0 (текущая)** — i2pd 3.0.0 (arm64 + Intel)
+### 🏆 **v3.0.1 (текущая)** — встроенные i2pd-tools без зависимости от Homebrew Boost
+
+**v3.0.0** — i2pd 3.0.0 (arm64 + Intel)
 
 ### **v2.61.0** — i2pd 2.61.0 (arm64 + Intel), fix трея и Bundle.module
 
@@ -461,7 +463,7 @@ bc1qfenneg8pt7g42f94uww3l3d7gtw6rl9dd3uslg
 <div align="center">
 
 ### 🚀 Прямое скачивание:
-[![Download I2P Daemon GUI.app](https://img.shields.io/badge/📦%20Скачать-I2P%20Daemon%20GUI.app-ff6b6b.svg?style=for-the-badge)](https://github.com/MetanoicArmor/gui-i2pd/releases/download/v3.0.0/I2P-Daemon-GUI-3.0.0.zip)
+[![Download I2P Daemon GUI.app](https://img.shields.io/badge/📦%20Скачать-I2P%20Daemon%20GUI.app-ff6b6b.svg?style=for-the-badge)](https://github.com/MetanoicArmor/gui-i2pd/releases/download/v3.0.1/I2P-Daemon-GUI-3.0.1.zip)
 
 ---
 

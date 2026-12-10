@@ -1,13 +1,13 @@
 cask "i2pd-gui" do
-  version "3.0.0"
+  version "3.0.1"
   on_arm do
-    sha256 "ad01d45b467a6cc31d00245ed1bdcf0b9c6236e1c89f23b422fe784a90b2ea0d"
+    sha256 "4c3af13c3a2d3c5ab52db56d50ba97293f486d88222b9fb290ed7e8eff962a2b"
     url "https://github.com/MetanoicArmor/gui-i2pd/releases/download/v#{version}/I2P-Daemon-GUI-#{version}.zip"
     app "I2P Daemon GUI.app"
   end
 
   on_intel do
-    sha256 "8266178e0cab6e273f1b7f09ef0aa7e056983159a63b22aecf1e6b15f3b7ced0"
+    sha256 "81cc12aee452f75938e2b0e0a0c6398aceb03475fbfdae7e0ea74dcee6050ff1"
     url "https://github.com/MetanoicArmor/gui-i2pd/releases/download/v#{version}/I2P-Daemon-GUI-Intel-#{version}.zip"
     app "I2P Daemon GUI-Intel.app", target: "I2P Daemon GUI.app"
   end

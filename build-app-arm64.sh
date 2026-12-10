@@ -205,6 +205,11 @@ if [ -d "tools" ]; then
     echo "🔧 Копирование утилит tools..."
     cp -R tools "${RESOURCES_DIR}/" 2>/dev/null || true
     echo "✅ Утилиты tools скопированы"
+    if [ -x "scripts/bundle-macos-tool-libs.sh" ]; then
+        bash scripts/bundle-macos-tool-libs.sh "${RESOURCES_DIR}/tools"
+    else
+        echo "⚠️  scripts/bundle-macos-tool-libs.sh не найден — утилиты могут требовать Homebrew boost/openssl"
+    fi
 else
     echo "ℹ️ Папка tools отсутствует, пропускаем утилиты"
 fi
